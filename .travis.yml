@@ -11,6 +11,7 @@ install:
   - "git clone git://github.com/llvmpy/llvmpy.git"
   - "cd llvmpy"
   - "LLVM_CONFIG_PATH=/usr/bin/llvm-config-3.3 python setup.py install"
+  - "cd .."
 
 # command to run tests
 script: nosetests
