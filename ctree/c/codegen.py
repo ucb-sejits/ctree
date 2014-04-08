@@ -99,6 +99,9 @@ class CCodeGen(CodeGenVisitor):
     def visit_Block(self, node):
         return self._genblock(node.body)
 
+    def visit_UnbracedBlock(self, node):
+        return self._genblock(node.body, insert_curly_brackets=False)
+
     def visit_Return(self, node):
         if node.value:
             return "return %s" % node.value

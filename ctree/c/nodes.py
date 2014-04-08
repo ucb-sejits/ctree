@@ -179,6 +179,15 @@ class Block(Statement):
         super(Block, self).__init__()
 
 
+class UnbracedBlock(Statement):
+    """An unbraced block of code."""
+    _fields = ['body']
+
+    def __init__(self, body=None):
+        self.body = body if body else []
+        super(UnbracedBlock, self).__init__()
+
+
 class String(Literal):
     """Cite me."""
 
