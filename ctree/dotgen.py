@@ -41,13 +41,24 @@ class DotGenVisitor(NodeVisitor):
         # edges to children
         for fieldname, child in ast.iter_fields(node):
             if type(child) is list:
-                for i, grandchild in enumerate(child):
-                    out_string += 'n%d -> n%d [label="%s[%d]"];\n' % \
-                         (id(node), id(grandchild), fieldname, i)
-                    out_string += _to_dot(grandchild)
+                out_string += self.handle_list(0, node, fieldname, child)
             elif isinstance(child, ast.AST):
                 out_string += 'n%d -> n%d [label="%s"];\n' % (id(node), id(child), fieldname)
                 out_string += _to_dot(child)
+        return out_string
+
+    def handle_list(self, offset, parent, fieldname, child):
+        out_string = ""
+        for i, elem in enumerate(child):
+            if type(elem) is list:
+                out_string += self.handle_list(offset + i, parent, fieldname, elem)
+                offset += len(elem) - 1
+            else:
+                if not hasattr(elem, 'parent') or elem.parent is None:
+                    out_string += 'n%s -> n%s [label="parent",style=dotted];\n' % (id(elem), id(parent))
+                out_string += 'n%d -> n%d [label="%s[%d]"];\n' % \
+                    (id(parent), id(elem), fieldname, offset + i)
+                out_string += _to_dot(elem)
         return out_string
 
 
