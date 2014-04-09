@@ -54,7 +54,8 @@ class DotGenVisitor(NodeVisitor):
                 out_string += self.handle_list(offset + i, node, fieldname, elem)
                 offset += len(elem) - 1
             else:
-                out_string += 'n%s -> n%s [label="parent",style=dotted];\n' % (id(elem), id(node))
+                if not hasattr(elem, 'parent') or elem.parent is None:
+                    out_string += 'n%s -> n%s [label="parent",style=dotted];\n' % (id(elem), id(node))
                 out_string += 'n%d -> n%d [label="%s[%d]"];\n' % \
                     (id(node), id(elem), fieldname, offset + i)
                 out_string += _to_dot(elem)
