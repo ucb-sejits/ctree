@@ -26,7 +26,7 @@ class CodeGenVisitor(NodeVisitor):
             self._indent += 1
         body = ""
         for tree in forest:
-            if isinstance(tree, list):
+            if type(tree) is list:
                 body += self._genblock(tree,
                                        insert_curly_brackets=False,
                                        increase_indent=False,
