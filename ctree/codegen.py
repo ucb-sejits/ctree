@@ -19,18 +19,28 @@ class CodeGenVisitor(NodeVisitor):
         """return correct spaces if tab found"""
         return "    " * self._indent
 
-    def _genblock(self, forest, insert_curly_brackets=True, increase_indent=True):
+    def _genblock(self, forest, insert_curly_brackets=True,
+                  increase_indent=True, prepend_new_line=True):
         """generate block of code adding semi colons as necessary"""
         if increase_indent:
             self._indent += 1
         body = ""
         for tree in forest:
-            semicolon_opt = ";" if tree._requires_semicolon() else ""
-            body += self._tab() + tree.codegen(self._indent) + semicolon_opt + "\n"
+            if isinstance(tree, list):
+                body += self._genblock(tree,
+                                       insert_curly_brackets=False,
+                                       increase_indent=False,
+                                       prepend_new_line=False)
+            else:
+                semicolon_opt = ";" if tree._requires_semicolon() else ""
+                body += self._tab() + tree.codegen(self._indent)
+                body += semicolon_opt + "\n"
         if increase_indent:
             self._indent -= 1
         if insert_curly_brackets:
             return "{\n%s%s}" % (body, self._tab())
+        if not prepend_new_line:
+            return body
         else:
             return "\n%s" % body
 
