@@ -71,6 +71,10 @@ class OpTranslator(LazySpecializedFunction):
             'kernel_name': String(apply_kernel.name),
         }
         template_path = os.path.join(os.getcwd(), "templates", "OclDoubler.tmpl.c")
+        if not os.path.isfile(template_path):
+            # For testing
+            template_path = os.path.join(os.getcwd(), "examples", "templates",
+                                        "OclDoubler.tmpl.c")
 
         control = CFile("control", [
             FileTemplate(template_path, template_args),
